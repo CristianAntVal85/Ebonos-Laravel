@@ -13,6 +13,7 @@ class HoursCalculatorService
             $festiveHours = 0.0;
             $nonComputableHours = 0.0;
             $hoursByRole = [];
+            $workedDays = [];
 
             foreach ($employeeData['entries'] as $entry) {
                 $hours = (float) $entry['hours'];
@@ -29,6 +30,12 @@ class HoursCalculatorService
                 if ($entry['is_non_computable']) {
                     $nonComputableHours += $hours;
                     continue;
+                }
+
+                $dayKey = trim((string) ($entry['day'] ?? ''));
+
+                if ($dayKey !== '') {
+                    $workedDays[$dayKey] = true;
                 }
 
                 $hoursByRole[$role]['total_hours'] += $hours;
@@ -48,6 +55,7 @@ class HoursCalculatorService
                 'festive_hours' => $festiveHours,
                 'total_hours' => $normalHours + $festiveHours,
                 'non_computable_hours' => $nonComputableHours,
+                'worked_days' => count($workedDays),
                 'hours_by_role' => $hoursByRole,
                 'entries' => $employeeData['entries'],
             ];

@@ -38,6 +38,7 @@
                 </ul>
 
                 <p class="mb-1"><strong>Horas Totales:</strong> {{ number_format($employee['total_hours'], 1, ',', '.') }}</p>
+                <p class="mb-1"><strong>Dias trabajados:</strong> {{ $employee['worked_days'] ?? 0 }}</p>
                 <p class="mb-0 text-secondary small">
                     Total ordinarias {{ number_format($employee['normal_hours'], 1, ',', '.') }}
                     - Total festivas {{ number_format($employee['festive_hours'], 1, ',', '.') }}

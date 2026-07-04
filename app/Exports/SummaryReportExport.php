@@ -27,6 +27,7 @@ class SummaryReportExport implements FromArray, WithHeadings, ShouldAutoSize, Wi
             'Horas ordinarias',
             'Horas festivas',
             'Horas totales empleado',
+            'Dias trabajados',
         ];
     }
 
@@ -48,6 +49,7 @@ class SummaryReportExport implements FromArray, WithHeadings, ShouldAutoSize, Wi
                     $summary['normal_hours'],
                     $summary['festive_hours'],
                     $isFirstRoleRow ? $employee['total_hours'] : '',
+                    $isFirstRoleRow ? ($employee['worked_days'] ?? 0) : '',
                 ];
 
                 $isFirstRoleRow = false;
@@ -61,6 +63,7 @@ class SummaryReportExport implements FromArray, WithHeadings, ShouldAutoSize, Wi
                     0,
                     0,
                     $employee['total_hours'],
+                    $employee['worked_days'] ?? 0,
                 ];
 
                 $excelRow++;
@@ -84,9 +87,9 @@ class SummaryReportExport implements FromArray, WithHeadings, ShouldAutoSize, Wi
                 }
 
                 $sheet->freezePane('A2');
-                $sheet->setAutoFilter('A1:E' . $lastRow);
+                $sheet->setAutoFilter('A1:F' . $lastRow);
 
-                $sheet->getStyle('A1:E1')->applyFromArray([
+                $sheet->getStyle('A1:F1')->applyFromArray([
                     'font' => [
                         'bold' => true,
                         'color' => ['argb' => 'FFFFFFFF'],
@@ -101,7 +104,7 @@ class SummaryReportExport implements FromArray, WithHeadings, ShouldAutoSize, Wi
                     ],
                 ]);
 
-                $sheet->getStyle('A2:E' . $lastRow)->applyFromArray([
+                $sheet->getStyle('A2:F' . $lastRow)->applyFromArray([
                     'alignment' => [
                         'vertical' => Alignment::VERTICAL_CENTER,
                     ],
@@ -114,7 +117,7 @@ class SummaryReportExport implements FromArray, WithHeadings, ShouldAutoSize, Wi
                 ]);
 
                 foreach ($this->groupEndRows as $endRow) {
-                    $sheet->getStyle('A' . $endRow . ':E' . $endRow)->applyFromArray([
+                    $sheet->getStyle('A' . $endRow . ':F' . $endRow)->applyFromArray([
                         'borders' => [
                             'bottom' => [
                                 'borderStyle' => Border::BORDER_MEDIUM,
